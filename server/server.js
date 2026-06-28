@@ -20,13 +20,13 @@ app.use(express.json());
 app.use('/api/users', userRoutes);
 
 // Health check API
-app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'ok',
-    message: 'Authentication Server is online and responsive',
-    timestamp: new Date()
-  });
-});
+// app.get('/api/health', (req, res) => {
+//   res.json({
+//     status: 'ok',
+//     message: 'Authentication Server is online and responsive',
+//     timestamp: new Date()
+//   });
+// });
 
 // Port configuration
 const PORT = process.env.PORT || 5000;

@@ -23,27 +23,27 @@ function App() {
   // Notifications
   const [alert, setAlert] = useState(null);
 
-  // Ping backend health
-  const checkServerStatus = async () => {
-    try {
-      const res = await fetch(`${API_BASE_URL}/health`);
-      if (res.ok) {
-        setServerOnline(true);
-      } else {
-        setServerOnline(false);
-      }
-    } catch (err) {
-      setServerOnline(false);
-    } finally {
-      setServerChecking(false);
-    }
-  };
+  // // Ping backend health
+  // const checkServerStatus = async () => {
+  //   try {
+  //     const res = await fetch(`${API_BASE_URL}/health`);
+  //     if (res.ok) {
+  //       setServerOnline(true);
+  //     } else {
+  //       setServerOnline(false);
+  //     }
+  //   } catch (err) {
+  //     setServerOnline(false);
+  //   } finally {
+  //     setServerChecking(false);
+  //   }
+  // };
 
-  useEffect(() => {
-    checkServerStatus();
-    const interval = setInterval(checkServerStatus, 8000);
-    return () => clearInterval(interval);
-  }, []);
+  // useEffect(() => {
+  //   checkServerStatus();
+  //   const interval = setInterval(checkServerStatus, 8000);
+  //   return () => clearInterval(interval);
+  // }, []);
 
   // Fetch admin user list
   const fetchAllUsers = async (authToken) => {
@@ -90,7 +90,7 @@ function App() {
     }
 
     const endpoint = isLogin ? '/users/login' : '/users/register';
-    const payload = isLogin 
+    const payload = isLogin
       ? { email: formData.email, password: formData.password }
       : { name: formData.name, email: formData.email, password: formData.password, role: formData.role };
 
@@ -110,7 +110,7 @@ function App() {
         if (isLogin) {
           const userToken = data.token;
           const userData = data.data;
-          
+
           setToken(userToken);
           setUser(userData);
           localStorage.setItem('token', userToken);
@@ -149,10 +149,10 @@ function App() {
         <div className="server-status">
           <span className={`status-dot ${serverOnline ? 'online' : 'offline'}`}></span>
           <span>
-            {serverChecking 
-              ? 'Checking Server...' 
-              : serverOnline 
-                ? 'Server Online' 
+            {serverChecking
+              ? 'Checking Server...'
+              : serverOnline
+                ? 'Server Online'
                 : 'Server Offline'}
           </span>
         </div>
@@ -171,8 +171,8 @@ function App() {
           <div className="glass-card">
             <h2>{isLogin ? 'Welcome Back' : 'Create Account'}</h2>
             <p className="subtitle">
-              {isLogin 
-                ? 'Sign in to access your secure developer dashboard' 
+              {isLogin
+                ? 'Sign in to access your secure developer dashboard'
                 : 'Register a new developer account with node backend'}
             </p>
 
@@ -284,9 +284,9 @@ function App() {
                   </div>
                 </div>
 
-                <button 
-                  onClick={handleLogout} 
-                  className="btn btn-secondary btn-danger" 
+                <button
+                  onClick={handleLogout}
+                  className="btn btn-secondary btn-danger"
                   style={{ marginTop: '25px', width: '100%' }}
                 >
                   Logout Session
@@ -298,7 +298,7 @@ function App() {
                 <h3 style={{ marginBottom: '15px', fontWeight: '600' }}>
                   {user.role === 'admin' ? 'Registered User Database' : 'Authorized Content'}
                 </h3>
-                
+
                 {user.role === 'admin' ? (
                   usersList.length > 0 ? (
                     <div className="users-table-container">
@@ -333,7 +333,7 @@ function App() {
                 ) : (
                   <div style={{ padding: '30px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--glass-border)', borderRadius: '16px' }}>
                     <p style={{ lineHeight: '1.6', fontSize: '15px' }}>
-                      Welcome! You are currently logged in as a <strong>Standard User</strong>. 
+                      Welcome! You are currently logged in as a <strong>Standard User</strong>.
                       To view the full user list database, log out and create/register an account with the role set to <strong>Administrator</strong>.
                     </p>
                   </div>
