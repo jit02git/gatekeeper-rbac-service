@@ -84,10 +84,10 @@ function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!serverOnline) {
-      showAlert('error', 'Backend Server is offline. Please start Node Server first.');
-      return;
-    }
+    // if (!serverOnline) {
+    //   showAlert('error', 'Backend Server is offline. Please start Node Server first.');
+    //   return;
+    // }
 
     const endpoint = isLogin ? '/users/login' : '/users/register';
     const payload = isLogin
@@ -146,7 +146,7 @@ function App() {
         <div className="logo">
           <span>🛡️</span> AuthPortal
         </div>
-        <div className="server-status">
+        {/* <div className="server-status">
           <span className={`status-dot ${serverOnline ? 'online' : 'offline'}`}></span>
           <span>
             {serverChecking
@@ -155,7 +155,7 @@ function App() {
                 ? 'Server Online'
                 : 'Server Offline'}
           </span>
-        </div>
+        </div> */}
       </header>
 
       {alert && (
